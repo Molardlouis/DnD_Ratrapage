@@ -1,0 +1,31 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Dependency directories
+node_modules/
+dist/
+build/
+coverage/
+
+# Vite / frontend artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Backend artifacts
+backend/node_modules/
+backend/dist/
+
+# Proxy artifacts
+proxy/node_modules/
+proxy/dist/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
