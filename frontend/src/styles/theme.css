@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light;
+  --bg: #f4ede0;
+  --bg-accent: #e8dcc8;
+  --surface: rgba(255, 251, 244, 0.78);
+  --surface-strong: #fff8ee;
+  --text: #25170f;
+  --muted: #675347;
+  --accent: #9b4d24;
+  --accent-strong: #6d2f10;
+  --accent-soft: #f0c9a0;
+  --border: rgba(109, 47, 16, 0.18);
+  --shadow: 0 28px 60px rgba(72, 39, 18, 0.16);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --font-body: "Segoe UI Variable", "Trebuchet MS", sans-serif;
+  --font-title: "Georgia", "Times New Roman", serif;
+}

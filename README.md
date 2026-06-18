@@ -31,7 +31,7 @@ L'objectif principal du projet est de mettre en pratique :
 * React
 * Vite
 * TypeScript
-* Tailwind CSS
+* CSS
 * Axios
 * React Router
 
@@ -170,6 +170,9 @@ dnd-character-app/
 │
 ├── frontend/
 │   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── styles/
 │   ├── public/
 │   └── Dockerfile
 │
@@ -209,15 +212,21 @@ cd dnd-character-app
 Créer un fichier :
 
 ```bash
-backend/.env
+.env
 ```
 
 À partir de :
 
 ```env
-DATABASE_URL=postgresql://user:password@database:5432/dnd_db
-JWT_SECRET=your_secret_key
-PORT=3000
+VITE_API_URL=http://localhost:8080/api
+BACKEND_PORT=3000
+DATABASE_URL=postgresql://dnd_user:dnd_password@db:5432/dnd_character_app
+JWT_SECRET=change-me
+FRONTEND_ORIGIN=http://localhost:8080
+PROXY_PORT=8080
+POSTGRES_DB=dnd_character_app
+POSTGRES_USER=dnd_user
+POSTGRES_PASSWORD=dnd_password
 ```
 
 ---
@@ -233,7 +242,29 @@ docker compose up --build
 L'application sera disponible sur :
 
 ```txt
-http://localhost
+http://localhost:8080
+```
+
+Le reverse proxy Nginx est l'unique point d'entrée public.
+
+Le backend et PostgreSQL restent accessibles uniquement sur le réseau Docker interne.
+
+Le frontend React/Vite est maintenant scaffoldé avec une approche par pages, composants partagés et feuilles de style dédiées.
+
+Les routes frontend disponibles sont :
+
+```txt
+/
+/login
+/characters
+/characters/:characterId
+```
+
+Exemples :
+
+```txt
+GET http://localhost:8080/health
+GET http://localhost:8080/api/...
 ```
 
 ---

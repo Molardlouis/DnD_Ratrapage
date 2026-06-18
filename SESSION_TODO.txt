@@ -1,0 +1,33 @@
+Session TODO
+
+Items not completed in this session:
+
+1. Install and validate Node.js tooling on a machine that has `node` and `npm` available.
+   - Run `npm install` in `backend/`.
+   - Run `npm install` in `frontend/`.
+
+2. Regenerate and commit lockfiles.
+   - Update `backend/package-lock.json` after the backend ESLint, Prettier, and `tsx` changes.
+   - Create and commit `frontend/package-lock.json` for the new Vite/React app.
+
+3. Execute local quality checks that could not run in this environment.
+   - Backend: `npm run lint`, `npm run typecheck`, `npm run build`.
+   - Frontend: `npm run lint`, `npm run typecheck`, `npm run build`.
+
+4. Validate Docker locally on a machine that has Docker installed.
+   - Run `docker compose build`.
+   - Run `docker compose up --build`.
+   - Verify the proxy serves the frontend on `/` and the backend through `/api` and `/health`.
+
+5. Tighten CI once lockfiles exist.
+   - Switch the backend workflow from `npm install` to `npm ci`.
+   - Add a frontend CI job after the frontend lockfile is generated and local checks pass.
+   - Revisit the Docker CI job so it validates the full stack once local Docker validation is green.
+
+6. Wire the frontend placeholder pages to real backend endpoints.
+   - Replace sample character data with API calls.
+   - Implement authentication forms against future auth routes.
+
+7. Review branch protection and deployment follow-up.
+   - Enable required CI checks on pull requests to `main`.
+   - Decide when to add registry push and deployment automation.

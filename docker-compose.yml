@@ -2,31 +2,30 @@ services:
   frontend:
     build:
       context: ./frontend
-    ports:
-      - "5173:5173"
     env_file:
       - .env
-    depends_on:
-      - proxy
+    expose:
+      - "5173"
 
   backend:
     build:
       context: ./backend
-    ports:
-      - "3000:3000"
     env_file:
       - .env
     depends_on:
       - db
+    expose:
+      - "3000"
 
   proxy:
     build:
       context: ./proxy
     ports:
-      - "8080:8080"
+      - "${PROXY_PORT:-8080}:8080"
     env_file:
       - .env
     depends_on:
+      - frontend
       - backend
 
   db:
